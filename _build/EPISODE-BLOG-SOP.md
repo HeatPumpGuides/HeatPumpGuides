@@ -53,7 +53,7 @@ If Spotify/YouTube haven't listed the episode yet, `mkepisodes.js` leaves the li
 **Interview episodes add:**
 - `<h2 id="meet-the-guest">` right after the keybox: who they are, years in the trade, service area, one link to their website using their **business name** as the anchor.
 - A closing h2 on how to hire them locally, with a second link to their site. Two links to the guest site, no more.
-- `"guest": { name, jobTitle, company, url, areaServed }` in `post.json`. `mkblog.js` adds them to the PodcastEpisode structured data (`actor` → `HVACBusiness`).
+- `"guest": { name, jobTitle, company, url, areaServed, orgType }` in `post.json`. `mkblog.js` adds them to the PodcastEpisode structured data (`actor` → `worksFor`, typed `HVACBusiness` unless `orgType` says otherwise, e.g. `"GovernmentOrganization"` for a state program guest like Ep 13).
 - Speaker labels in `transcript.txt` (`[m:ss] Jairo: …`).
 
 **Voice:** plain, direct, second person ("you"), short paragraphs, no hype. Attribute opinions to the guest ("Jairo says…"). Length follows the episode: about 900–1,200 words for a 5-minute solo episode, about 1,400–1,800 for a 25-minute interview.

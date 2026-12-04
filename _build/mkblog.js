@@ -205,13 +205,14 @@ function card(p) {
         </li>`;
 }
 
-// Interview episodes: post.json -> guest { name, jobTitle, company, url, areaServed }
+// Interview episodes: post.json -> guest { name, jobTitle, company, url, areaServed, orgType }
+// orgType defaults to HVACBusiness (contractor guests); e.g. "GovernmentOrganization" for a state agency.
 function guestLd(g) {
   if (!g.name) throw new Error('post.json guest: missing "name"');
   const person = { '@type': 'Person', name: g.name };
   if (g.jobTitle) person.jobTitle = g.jobTitle;
   if (g.company) {
-    person.worksFor = { '@type': 'HVACBusiness', name: g.company };
+    person.worksFor = { '@type': g.orgType || 'HVACBusiness', name: g.company };
     if (g.url) person.worksFor.url = g.url;
     if (g.areaServed) person.worksFor.areaServed = g.areaServed;
   }
